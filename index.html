@@ -1,0 +1,1922 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Legal Font Converter — Advocate Manish Shakdvipi</title>
+  <style>
+    /* =========================================================================
+       1. BASE & DESIGN TOKENS (Professional Deep Navy & Gold Legal Theme)
+       ========================================================================= */
+    :root {
+      --navy-dark: #10203a;
+      --navy-mid: #162a4a;
+      --navy-light: #1e3760;
+      --gold: #e6c26b;
+      --gold-border: #c9a24b;
+      --bg-page: #f4f6f9;
+      --bg-card: #ffffff;
+      --border: #d8e0eb;
+      --text-main: #111827;
+      --text-muted: #5b677a;
+      --radius: 12px;
+      --radius-sm: 8px;
+      --shadow-card: 0 2px 10px rgba(15, 23, 42, 0.06);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      overflow-x: hidden;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* =========================================================================
+       2. HEADER — TWO-LINE CENTERED ADVOCATE BRANDING
+       ========================================================================= */
+    .app-header {
+      background: linear-gradient(135deg, var(--navy-dark) 0%, var(--navy-mid) 60%, var(--navy-light) 100%);
+      color: #ffffff;
+      border-bottom: 3px solid var(--gold-border);
+      padding: 20px 14px 18px;
+      text-align: center;
+      box-shadow: 0 4px 14px rgba(10, 18, 36, 0.2);
+    }
+
+    .header-inner {
+      max-width: 820px;
+      margin: 0 auto;
+    }
+
+    .advocate-role {
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: #f8fafc;
+      letter-spacing: 0.08em;
+      line-height: 1.25;
+      text-transform: uppercase;
+    }
+
+    .advocate-name {
+      margin: 3px 0 0 0;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(1.45rem, 6vw, 2.2rem);
+      font-weight: 700;
+      color: var(--gold);
+      letter-spacing: 0.02em;
+      line-height: 1.2;
+      white-space: nowrap;
+    }
+
+    .header-subtitle {
+      margin: 6px 0 0 0;
+      font-size: clamp(0.76rem, 2.8vw, 0.9rem);
+      font-weight: 500;
+      color: #cbd5e1;
+      letter-spacing: 0.2px;
+    }
+
+    /* =========================================================================
+       3. MAIN CONTAINER & STEP CARDS
+       ========================================================================= */
+    .container {
+      max-width: 820px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 16px 12px 48px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-card);
+      overflow: hidden;
+    }
+
+    .card-header {
+      padding: 14px 16px;
+      border-bottom: 1px solid #edf1f7;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      background: #fafbfd;
+    }
+
+    .card-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .step-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 26px;
+      height: 26px;
+      border-radius: 7px;
+      background: var(--navy-mid);
+      color: var(--gold);
+      font-weight: 700;
+      font-size: 0.85rem;
+      flex-shrink: 0;
+    }
+
+    .card-title {
+      margin: 0;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--navy-dark);
+    }
+
+    .card-body {
+      padding: 16px;
+    }
+
+    /* =========================================================================
+       4. BUTTONS & SEGMENTED TOGGLES
+       ========================================================================= */
+    .action-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 9px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: #ffffff;
+      color: var(--navy-dark);
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s, transform 0.1s;
+      min-height: 38px;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .btn:hover {
+      background: #f1f5f9;
+      border-color: #b8c4d6;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--navy-mid) 0%, var(--navy-dark) 100%);
+      color: var(--gold);
+      border-color: var(--navy-dark);
+      font-size: 0.96rem;
+      padding: 13px 20px;
+      width: 100%;
+      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.15);
+    }
+
+    .btn-primary:hover {
+      background: linear-gradient(135deg, var(--navy-light) 0%, var(--navy-mid) 100%);
+      border-color: var(--navy-mid);
+    }
+
+    .btn-done {
+      background: var(--navy-mid);
+      color: #ffffff;
+      border-color: var(--navy-mid);
+    }
+
+    .btn-done:hover {
+      background: var(--navy-light);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      border-color: transparent;
+      color: var(--text-muted);
+    }
+
+    .btn-ghost:hover {
+      background: #f1f5f9;
+      color: var(--navy-dark);
+    }
+
+    .segmented {
+      display: flex;
+      width: 100%;
+      background: #e9eef5;
+      padding: 4px;
+      border-radius: 10px;
+      gap: 4px;
+      margin-bottom: 12px;
+    }
+
+    .segmented button {
+      flex: 1 1 0;
+      min-width: 0;
+      border: none;
+      background: transparent;
+      color: #475569;
+      font-weight: 600;
+      font-size: clamp(0.72rem, 3.1vw, 0.86rem);
+      padding: 9px 6px;
+      border-radius: 7px;
+      cursor: pointer;
+      white-space: nowrap;
+      text-align: center;
+      transition: background 0.15s, color 0.15s;
+    }
+
+    .segmented button.active {
+      background: var(--navy-dark);
+      color: #ffffff;
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.18);
+    }
+
+    /* =========================================================================
+       5. STEP 1: TEXTAREA & STATS
+       ========================================================================= */
+    .draft-textarea {
+      width: 100%;
+      min-height: 210px;
+      padding: 13px 14px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      font-size: 1rem;
+      line-height: 1.6;
+      color: var(--text-main);
+      background: #ffffff;
+      resize: vertical;
+      font-family: inherit;
+      outline: none;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+
+    .draft-textarea:focus {
+      border-color: var(--navy-mid);
+      box-shadow: 0 0 0 3px rgba(19, 33, 61, 0.1);
+    }
+
+    .stats-bar {
+      margin-top: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .mode-pill {
+      background: #eef2f7;
+      color: var(--navy-mid);
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+    }
+
+    /* =========================================================================
+       6. STEP 2: ONE-PER-LINE FORMATTING OPTIONS
+       ========================================================================= */
+    .options-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      width: 100%;
+    }
+
+    .field label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: #475569;
+    }
+
+    .field select,
+    .field input[type="text"],
+    .field input[type="number"] {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-sm);
+      font-size: 0.94rem;
+      color: var(--text-main);
+      background: #ffffff;
+      outline: none;
+      min-height: 42px;
+      transition: border-color 0.15s;
+    }
+
+    .field select:focus,
+    .field input:focus {
+      border-color: var(--navy-mid);
+      box-shadow: 0 0 0 3px rgba(19, 33, 61, 0.08);
+    }
+
+    .margins-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      width: 100%;
+    }
+
+    .margin-cell {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .margin-cell span {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .margin-cell input {
+      width: 100%;
+      padding: 9px 10px;
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-sm);
+      font-size: 0.94rem;
+      color: var(--text-main);
+      background: #ffffff;
+      outline: none;
+      min-height: 40px;
+    }
+
+    .margin-cell input:focus {
+      border-color: var(--navy-mid);
+      box-shadow: 0 0 0 3px rgba(19, 33, 61, 0.08);
+    }
+
+    .divider {
+      height: 1px;
+      background: #edf1f7;
+      margin: 2px 0;
+    }
+
+    .checkbox-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      color: var(--text-main);
+      line-height: 1.45;
+      user-select: none;
+    }
+
+    .check-item input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      margin-top: 2px;
+      accent-color: var(--navy-mid);
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    /* =========================================================================
+       7. STEP 3: LIVE PRINT PREVIEW
+       ========================================================================= */
+    .preview-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .preview-toggle {
+      display: inline-flex;
+      background: #e9eef5;
+      padding: 3px;
+      border-radius: 8px;
+      gap: 3px;
+    }
+
+    .preview-toggle button {
+      border: none;
+      background: transparent;
+      padding: 6px 10px;
+      border-radius: 6px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #475569;
+      cursor: pointer;
+    }
+
+    .preview-toggle button.active {
+      background: #ffffff;
+      color: var(--navy-dark);
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.12);
+    }
+
+    .zoom-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .zoom-btn {
+      padding: 5px 10px;
+      border: 1px solid var(--border);
+      background: #ffffff;
+      border-radius: 6px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: #475569;
+      cursor: pointer;
+    }
+
+    .zoom-btn.active {
+      background: var(--navy-mid);
+      color: #ffffff;
+      border-color: var(--navy-mid);
+    }
+
+    .page-badge {
+      background: #fef3c7;
+      color: #92400e;
+      border: 1px solid #fde68a;
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .preview-stage {
+      background: #dfe5ee;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 16px 10px;
+      overflow-x: auto;
+      min-height: 240px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .sheet-wrapper {
+      position: relative;
+      transform-origin: top center;
+      flex-shrink: 0;
+    }
+
+    .paper-sheet {
+      background: #ffffff;
+      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.16);
+      position: relative;
+      color: #000000;
+      overflow: hidden;
+    }
+
+    .margin-guide {
+      position: absolute;
+      border: 1px dashed rgba(59, 130, 246, 0.35);
+      pointer-events: none;
+    }
+
+    .paper-content {
+      position: relative;
+      z-index: 1;
+      word-wrap: break-word;
+      overflow-wrap: break-word;
+    }
+
+    .paper-content p {
+      margin: 0 0 6pt 0;
+    }
+
+    .paper-content .p-court {
+      text-align: center !important;
+      font-weight: 700;
+      margin-bottom: 3pt;
+    }
+
+    .paper-content .p-case {
+      text-align: center !important;
+      font-weight: 700;
+      margin: 6pt 0 8pt;
+    }
+
+    .paper-content .p-party {
+      text-align: right !important;
+      font-weight: 700;
+      margin: 4pt 0 6pt;
+    }
+
+    .paper-content .p-vs {
+      text-align: center !important;
+      font-weight: 700;
+      margin: 4pt 0 6pt;
+    }
+
+    .paper-content .p-title {
+      text-align: center !important;
+      font-weight: 700;
+      text-decoration: underline;
+      margin: 10pt 0 10pt;
+    }
+
+    .paper-content .p-numbered {
+      padding-left: 0.35in;
+      text-indent: -0.35in;
+      margin-bottom: 7pt;
+    }
+
+    .sig-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 16pt;
+    }
+
+    .sig-table td {
+      width: 50%;
+      vertical-align: bottom;
+      padding: 4pt 0;
+      border: none;
+    }
+
+    .sig-table td.sig-right {
+      text-align: right;
+      font-weight: 700;
+    }
+
+    .empty-preview {
+      color: #64748b;
+      font-size: 0.92rem;
+      text-align: center;
+      padding: 48px 16px;
+    }
+
+    /* =========================================================================
+       8. STEP 4: DOWNLOAD & EXPORT
+       ========================================================================= */
+    .export-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .secondary-exports {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 8px;
+    }
+
+    /* =========================================================================
+       9. TOAST NOTIFICATION
+       ========================================================================= */
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: var(--navy-dark);
+      color: #ffffff;
+      border: 1px solid var(--gold-border);
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      box-shadow: 0 8px 24px rgba(10, 18, 36, 0.3);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s, transform 0.2s;
+      z-index: 9999;
+      white-space: nowrap;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* =========================================================================
+       10. PRINT STYLESHEET
+       ========================================================================= */
+    @media print {
+      body {
+        background: #ffffff !important;
+      }
+      .app-header,
+      .no-print {
+        display: none !important;
+      }
+      .container {
+        max-width: none !important;
+        padding: 0 !important;
+        margin: 0 !important;
+      }
+      .card {
+        border: none !important;
+        box-shadow: none !important;
+      }
+      .card-header,
+      .preview-controls {
+        display: none !important;
+      }
+      .card-body {
+        padding: 0 !important;
+      }
+      .preview-stage {
+        background: #ffffff !important;
+        border: none !important;
+        padding: 0 !important;
+        display: block !important;
+        overflow: visible !important;
+      }
+      .sheet-wrapper {
+        transform: none !important;
+        width: auto !important;
+        height: auto !important;
+        page-break-after: always;
+      }
+      .sheet-wrapper:last-child {
+        page-break-after: auto;
+      }
+      .paper-sheet {
+        box-shadow: none !important;
+        width: auto !important;
+        min-height: auto !important;
+        padding: 0 !important;
+      }
+      .margin-guide {
+        display: none !important;
+      }
+    }
+  </style>
+  <style id="dynamic-print-page"></style>
+</head>
+<body>
+  <!-- =========================================================================
+       HEADER — TWO-LINE CENTERED ADVOCATE BRANDING
+       ========================================================================= -->
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="advocate-role">Advocate</div>
+      <h1 class="advocate-name">Manish Shakdvipi</h1>
+      <p class="header-subtitle">Hindi Legal Font Converter &amp; Court Draft Formatter</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- =======================================================================
+         STEP 1: PASTE LEGAL DRAFT TEXT
+         ======================================================================= -->
+    <section class="card no-print" aria-label="Step 1: Paste Legal Draft Text">
+      <div class="card-header">
+        <div class="card-title-wrap">
+          <span class="step-badge">1</span>
+          <h2 class="card-title">Paste Legal Draft Text</h2>
+        </div>
+        <div class="action-row">
+          <button type="button" class="btn btn-done" id="btn-done-text">Done</button>
+          <button type="button" class="btn btn-ghost" id="btn-clear">Clear</button>
+        </div>
+      </div>
+
+      <div class="card-body">
+        <div class="segmented" role="tablist" aria-label="Conversion Direction">
+          <button type="button" id="dir-u2k" class="active" role="tab" aria-selected="true">Unicode &rarr; Kruti Dev 010</button>
+          <button type="button" id="dir-k2u" role="tab" aria-selected="false">Kruti Dev 010 &rarr; Unicode</button>
+        </div>
+
+        <textarea
+          id="draft-input"
+          class="draft-textarea"
+          placeholder="यहाँ अपना हिंदी या हिंदी+English कानूनी ड्राफ्ट पेस्ट करें..."
+          spellcheck="false"
+        ></textarea>
+
+        <div class="stats-bar">
+          <span id="text-stats">0 words &bull; 0 lines</span>
+          <span class="mode-pill" id="active-mode-label">Unicode &rarr; Kruti Dev 010</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         STEP 2: EDIT & COURT FORMATTING OPTIONS
+         ======================================================================= -->
+    <section class="card no-print" aria-label="Step 2: Edit and Court Formatting Options">
+      <div class="card-header">
+        <div class="card-title-wrap">
+          <span class="step-badge">2</span>
+          <h2 class="card-title">Edit &amp; Court Formatting Options</h2>
+        </div>
+      </div>
+
+      <div class="card-body">
+        <div class="options-stack">
+          <div class="field">
+            <label for="opt-pagesize">Page Size</label>
+            <select id="opt-pagesize">
+              <option value="legal" selected>Legal (8.5&quot; &times; 14&quot;)</option>
+              <option value="a4">A4 (8.27&quot; &times; 11.69&quot;)</option>
+              <option value="letter">Letter (8.5&quot; &times; 11&quot;)</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="opt-font">Font Family</label>
+            <select id="opt-font">
+              <option value="Kruti Dev 010" selected>Kruti Dev 010</option>
+              <option value="Mangal">Mangal (Unicode)</option>
+              <option value="Kokila">Kokila (Unicode)</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="opt-fontsize">Font Size (pt)</label>
+            <input
+              type="text"
+              id="opt-fontsize"
+              value="16"
+              inputmode="decimal"
+              enterkeyhint="done"
+              autocomplete="off"
+            />
+          </div>
+
+          <div class="field">
+            <label for="opt-align">Alignment</label>
+            <select id="opt-align">
+              <option value="justify" selected>Justified</option>
+              <option value="left">Left</option>
+              <option value="center">Center</option>
+              <option value="right">Right</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="opt-spacing">Line Spacing</label>
+            <select id="opt-spacing">
+              <option value="1.35" selected>1.35 (Default)</option>
+              <option value="1.15">1.15</option>
+              <option value="1.5">1.5</option>
+              <option value="2.0">2.0</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label>Margins (Inches)</label>
+            <div class="margins-grid">
+              <div class="margin-cell">
+                <span>Left</span>
+                <input type="text" id="opt-m-left" value="1.5" inputmode="decimal" enterkeyhint="done" autocomplete="off" />
+              </div>
+              <div class="margin-cell">
+                <span>Top</span>
+                <input type="text" id="opt-m-top" value="1.0" inputmode="decimal" enterkeyhint="done" autocomplete="off" />
+              </div>
+              <div class="margin-cell">
+                <span>Right</span>
+                <input type="text" id="opt-m-right" value="1.0" inputmode="decimal" enterkeyhint="done" autocomplete="off" />
+              </div>
+              <div class="margin-cell">
+                <span>Bottom</span>
+                <input type="text" id="opt-m-bottom" value="1.0" inputmode="decimal" enterkeyhint="done" autocomplete="off" />
+              </div>
+            </div>
+          </div>
+
+          <div class="divider"></div>
+
+          <div class="checkbox-stack">
+            <label class="check-item">
+              <input type="checkbox" id="opt-transliterate" checked />
+              <span>Transliterate English &rarr; Hindi (I &rarr; आई, A &rarr; ए, W &rarr; डब्ल्यू, FIR, BNS, etc.)</span>
+            </label>
+            <label class="check-item">
+              <input type="checkbox" id="opt-legalformat" checked />
+              <span>Auto Legal Formatting &amp; Numbering (* &rarr; 1-, headings, signature table, page breaks)</span>
+            </label>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         STEP 3: LIVE PRINT PREVIEW
+         ======================================================================= -->
+    <section class="card" aria-label="Step 3: Live Print Preview">
+      <div class="card-header">
+        <div class="card-title-wrap">
+          <span class="step-badge">3</span>
+          <h2 class="card-title">Live Print Preview</h2>
+        </div>
+        <span class="page-badge" id="page-count-badge">1 Page</span>
+      </div>
+
+      <div class="card-body">
+        <div class="preview-controls">
+          <div class="preview-toggle" role="tablist" aria-label="Preview Display Mode">
+            <button type="button" id="prev-readable" class="active">Readable Hindi</button>
+            <button type="button" id="prev-krutidev">Raw Kruti Dev 010</button>
+          </div>
+
+          <div class="zoom-group" aria-label="Preview Zoom">
+            <button type="button" class="zoom-btn active" data-zoom="fit">Fit</button>
+            <button type="button" class="zoom-btn" data-zoom="0.75">75%</button>
+            <button type="button" class="zoom-btn" data-zoom="1">100%</button>
+          </div>
+        </div>
+
+        <div class="preview-stage" id="preview-stage">
+          <div class="empty-preview">
+            Paste your legal draft above to see the live formatted print preview.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         STEP 4: DOWNLOAD & EXPORT
+         ======================================================================= -->
+    <section class="card no-print" aria-label="Step 4: Download and Export">
+      <div class="card-header">
+        <div class="card-title-wrap">
+          <span class="step-badge">4</span>
+          <h2 class="card-title">Download &amp; Export</h2>
+        </div>
+      </div>
+
+      <div class="card-body">
+        <div class="export-stack">
+          <button type="button" class="btn btn-primary" id="btn-download-docx">
+            Download Word (.docx)
+          </button>
+
+          <div class="secondary-exports">
+            <button type="button" class="btn" id="btn-copy-kruti">Copy Kruti Dev Text</button>
+            <button type="button" class="btn" id="btn-copy-hindi">Copy Readable Hindi</button>
+            <button type="button" class="btn" id="btn-print">Print Draft</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* =======================================================================
+         1. APPLICATION STATE & PAGE DIMENSIONS
+         ======================================================================= */
+      const PAGE_DIMS = {
+        legal:  { wIn: 8.5,  hIn: 14.0,  wTwip: 12240, hTwip: 20160, cssSize: '8.5in 14in' },
+        a4:     { wIn: 8.27, hIn: 11.69, wTwip: 11906, hTwip: 16838, cssSize: '8.27in 11.69in' },
+        letter: { wIn: 8.5,  hIn: 11.0,  wTwip: 12240, hTwip: 15840, cssSize: '8.5in 11in' }
+      };
+
+      const state = {
+        direction: 'u2k',        // 'u2k' | 'k2u'
+        previewMode: 'readable', // 'readable' | 'krutidev'
+        zoom: 'fit'              // 'fit' | '0.75' | '1'
+      };
+
+      /* =======================================================================
+         2. ENGLISH -> HINDI TRANSLITERATION ENGINE
+         ======================================================================= */
+      const SINGLE_LETTERS = {
+        A: 'ए', B: 'बी', C: 'सी', D: 'डी', E: 'ई', F: 'एफ', G: 'जी',
+        H: 'एच', I: 'आई', J: 'जे', K: 'के', L: 'एल', M: 'एम', N: 'एन',
+        O: 'ओ', P: 'पी', Q: 'क्यू', R: 'आर', S: 'एस', T: 'टी', U: 'यू',
+        V: 'वी', W: 'डब्ल्यू', X: 'एक्स', Y: 'वाई', Z: 'जेड'
+      };
+
+      const LEGAL_ACRONYMS_AND_WORDS = {
+        FIR: 'एफआईआर', BNS: 'बीएनएस', BNSS: 'बीएनएसएस', BSA: 'बीएसए',
+        IPC: 'आईपीसी', CRPC: 'सीआरपीसी', CPC: 'सीपीसी', RTI: 'आरटीआई',
+        OTP: 'ओटीपी', EMI: 'ईएमआई', POS: 'पीओएस', CIBIL: 'सिबिल',
+        AC: 'एसी', ATM: 'एटीएम', PAN: 'पैन', GST: 'जीएसटी',
+        UPI: 'यूपीआई', KYC: 'केवाईसी', IFSC: 'आईएफएससी', MICR: 'एमआईसीआर',
+        SMS: 'एसएमएस', PDF: 'पीडीएफ', ID: 'आईडी', NO: 'नंबर',
+        COURT: 'कोर्ट', JUDGE: 'जज', ADVOCATE: 'एडवोकेट', POLICE: 'पुलिस',
+        STATION: 'स्टेशन', SECTION: 'सेक्शन', ACT: 'एक्ट', CASE: 'केस',
+        ORDER: 'ऑर्डर', NOTICE: 'नोटिस', BANK: 'बैंक', LOAN: 'लोन',
+        CHEQUE: 'चेक', ACCOUNT: 'अकाउंट', MOBILE: 'मोबाइल', PHONE: 'फोन',
+        EMAIL: 'ईमेल', WHATSAPP: 'व्हाट्सएप', HOUSE: 'हाउस', BLOCK: 'ब्लॉक',
+        SECTOR: 'सेक्टर', COLONY: 'कॉलोनी', ROAD: 'रोड', NAGAR: 'नगर',
+        HOTEL: 'होटल', PARK: 'पार्क', HOSPITAL: 'हॉस्पिटल', SCHOOL: 'स्कूल',
+        COLLEGE: 'कॉलेज', OFFICE: 'ऑफिस', COMPANY: 'कंपनी', LIMITED: 'लिमिटेड',
+        PRIVATE: 'प्राइवेट', PUBLIC: 'पब्लिक', INDIA: 'इंडिया', RAJASTHAN: 'राजस्थान',
+        UDAIPUR: 'उदयपुर', NATHDWARA: 'नाथद्वारा', RAJSAMAND: 'राजसमंद',
+        DATE: 'डेट', TIME: 'टाइम', NUMBER: 'नंबर', COPY: 'कॉपी',
+        ORIGINAL: 'ओरिजिनल', RECORD: 'रिकॉर्ड', REPORT: 'रिपोर्ट',
+        AFFIDAVIT: 'एफिडेविट', PETITION: 'पिटीशन', APPLICATION: 'एप्लीकेशन',
+        LOCKDOWN: 'लॉकडाउन', CORONA: 'कोरोना', BATHROOM: 'बाथरूम'
+      };
+
+      function phoneticEnglishToHindi(word) {
+        const lower = word.toLowerCase();
+        const rules = [
+          ['tion', 'शन'], ['sion', 'शन'], ['sh', 'श'], ['ch', 'च'], ['th', 'थ'],
+          ['ph', 'फ'], ['kh', 'ख'], ['gh', 'घ'], ['bh', 'भ'], ['dh', 'ध'],
+          ['jh', 'झ'], ['ng', 'ंग'], ['ck', 'क'], ['ee', 'ई'], ['oo', 'ऊ'],
+          ['ai', 'ऐ'], ['au', 'औ'], ['ou', 'औ'], ['ea', 'ई'], ['aa', 'आ']
+        ];
+        const map = {
+          a: 'अ', b: 'ब', c: 'क', d: 'ड', e: 'ए', f: 'फ', g: 'ग', h: 'ह',
+          i: 'इ', j: 'ज', k: 'क', l: 'ल', m: 'म', n: 'न', o: 'ओ', p: 'प',
+          q: 'क', r: 'र', s: 'स', t: 'ट', u: 'उ', v: 'व', w: 'व', x: 'क्स',
+          y: 'य', z: 'ज'
+        };
+        const matra = {
+          a: 'ा', e: 'े', i: 'ि', o: 'ो', u: 'ु'
+        };
+
+        let out = '';
+        let i = 0;
+        let prevWasConsonant = false;
+
+        while (i < lower.length) {
+          let matched = false;
+          for (let r = 0; r < rules.length; r++) {
+            const key = rules[r][0];
+            if (lower.startsWith(key, i)) {
+              const val = rules[r][1];
+              out += val;
+              i += key.length;
+              prevWasConsonant = !/[अआइईउऊएऐओऔं]/.test(val[val.length - 1]);
+              matched = true;
+              break;
+            }
+          }
+          if (matched) continue;
+
+          const ch = lower[i];
+          if (matra[ch] && prevWasConsonant) {
+            if (ch === 'a') {
+              // Inherent 'a' vowel in Hindi consonants
+              if (i === lower.length - 1) out += 'ा';
+            } else {
+              out += matra[ch];
+            }
+            prevWasConsonant = false;
+          } else if (map[ch]) {
+            out += map[ch];
+            prevWasConsonant = !'aeiou'.includes(ch);
+          } else {
+            out += ch;
+            prevWasConsonant = false;
+          }
+          i++;
+        }
+        return out;
+      }
+
+      function transliterateEnglishInText(text) {
+        return text.replace(/[A-Za-z]+/g, function (word) {
+          const upper = word.toUpperCase();
+          if (word.length === 1 && SINGLE_LETTERS[upper]) {
+            return SINGLE_LETTERS[upper];
+          }
+          if (LEGAL_ACRONYMS_AND_WORDS[upper]) {
+            return LEGAL_ACRONYMS_AND_WORDS[upper];
+          }
+          // All-caps short acronyms (2-4 letters) -> spell letter by letter
+          if (word.length >= 2 && word.length <= 4 && word === upper) {
+            return upper.split('').map(function (c) { return SINGLE_LETTERS[c] || c; }).join('');
+          }
+          return phoneticEnglishToHindi(word);
+        });
+      }
+
+      /* =======================================================================
+         3. UNICODE <-> KRUTI DEV 010 CONVERTER (WITH SILENT PUNCTUATION RULES)
+         ======================================================================= */
+      const U2K_ARRAY = [
+        ['‘', '^'], ['’', '*'], ['“', 'Þ'], ['”', 'ß'],
+        ['(', '¼'], [')', '½'], ['{', '¼'], ['}', '½'],
+        ['=', '¾'], ['।', 'A'], ['?', '\\'], ['-', '&'],
+        ['/', '@'], [',', ']'], ['.', '-'], ['ः', '%'],
+        ['०', '0'], ['१', '1'], ['२', '2'], ['३', '3'], ['४', '4'],
+        ['५', '5'], ['६', '6'], ['७', '7'], ['८', '8'], ['९', '9'],
+
+        // Special conjuncts & nukta forms
+        ['क्ष्', '{'], ['क्ष', '{k'], ['त्र्', '='], ['त्र', '='],
+        ['ज्ञ्', 'K'], ['ज्ञ', 'K'], ['श्र्', 'J'], ['श्र', 'J'],
+        ['द्य', '|'], ['द्व', '}'], ['द्ध', ')'], ['त्त', 'Ùk'],
+        ['क्त', 'Dr'], ['क्र', 'Ø'], ['प्र', 'iz'], ['ट्र', 'Vª'],
+        ['ड्र', 'Mª'], ['द्र', 'æ'], ['ग्र', 'xz'], ['भ्र', 'Hkª'],
+        ['व्र', 'oz'], ['स्र', 'lz'], ['हृ', 'ân'], ['ह्य', 'á'],
+        ['ह्न', 'à'], ['ह्म', 'ã'], ['ह्र', 'â'], ['ष्ट', '"V'],
+        ['ष्ठ', '"B'], ['श्व', "'o"], ['श्च', "'p"], ['ञ्च', '×p'],
+        ['क्क', 'Dd'], ['ट्ट', 'ê'], ['ठ्ठ', 'ë'], ['ड्ड', 'ì'],
+        ['ड्ढ', 'í'], ['न्न', 'Uu'], ['ञ्च', '¥p'],
+
+        // Ru / Roo
+        ['रु', '#'], ['रू', '$'],
+
+        // Nukta consonants
+        ['क़', 'd+'], ['ख़', '[k+'], ['ग़', 'x+'], ['ज़', 't+'],
+        ['ड़', 'M+'], ['ढ़', '<+'], ['फ़', 'Q+'], ['य़', ';+'],
+
+        // Half consonants (consonant + halant)
+        ['क्', 'D'], ['ख्', '['], ['ग्', 'X'], ['घ्', '?'], ['ङ्', '³'],
+        ['च्', 'P'], ['छ्', 'N~'], ['ज्', 'T'], ['झ्', '÷'], ['ञ्', '¥'],
+        ['ट्', 'V~'], ['ठ्', 'B~'], ['ड्', 'M~'], ['ढ्', '<~'], ['ण्', '.'],
+        ['त्', 'R'], ['थ्', 'F'], ['द्', 'n~'], ['ध्', '/'], ['न्', 'U'],
+        ['प्', 'I'], ['फ्', '¶'], ['ब्', 'C'], ['भ्', 'H'], ['म्', 'E'],
+        ['य्', ';~'], ['र्', 'Z'], ['ल्', 'Y'], ['व्', 'O'], ['श्', "'"],
+        ['ष्', '"'], ['स्', 'L'], ['ह्', 'g~'],
+
+        // Full consonants
+        ['क', 'd'], ['ख', '[k'], ['ग', 'x'], ['घ', '?k'], ['ङ', '³'],
+        ['च', 'p'], ['छ', 'N'], ['ज', 't'], ['झ', '>'], ['ञ', '¥'],
+        ['ट', 'V'], ['ठ', 'B'], ['ड', 'M'], ['ढ', '<'], ['ण', '.k'],
+        ['त', 'r'], ['थ', 'Fk'], ['द', 'n'], ['ध', '/k'], ['न', 'u'],
+        ['प', 'i'], ['फ', 'Q'], ['ब', 'c'], ['भ', 'Hk'], ['म', 'e'],
+        ['य', ';'], ['र', 'j'], ['ल', 'y'], ['व', 'o'], ['श', "'k"],
+        ['ष', '"k'], ['स', 'l'], ['ह', 'g'], ['ळ', 'G'],
+
+        // Independent vowels
+        ['अं', 'va'], ['अः', 'v%'], ['आ', 'vk'], ['अ', 'v'],
+        ['ई', 'bZ'], ['इ', 'b'], ['ऊ', 'Å'], ['उ', 'm'],
+        ['ऋ', '_'], ['ऐ', ',s'], ['ए', ','], ['औ', 'vkS'],
+        ['ओ', 'vks'], ['ऑ', 'vkW'], ['ॲ', 'vW'],
+
+        // Matras & modifiers
+        ['ा', 'k'], ['ी', 'h'], ['ु', 'q'], ['ू', 'w'], ['ृ', '`'],
+        ['े', 's'], ['ै', 'S'], ['ो', 'ks'], ['ौ', 'kS'], ['ॉ', 'kW'],
+        ['ॅ', 'W'], ['ं', 'a'], ['ँ', '¡'], ['्', '~'], ['़', '+'],
+        ['ॐ', '¡']
+      ];
+
+      function unicodeToKrutiDev(input) {
+        if (!input) return '';
+        let text = input;
+
+        // 1. Move Chhoti-I matra (ि) BEFORE the consonant or conjunct cluster
+        // Matches: (optional consonant+halant repeats) + base consonant + optional nukta + ि
+        text = text.replace(/((?:[\u0915-\u0939\u0958-\u095F]\u094D)*[\u0915-\u0939\u0958-\u095F]\u093C?)\u093F/g, 'f$1');
+
+        // 2. Move Reph (र्) AFTER the following consonant cluster + its matras (except anusvara/chandrabindu handled cleanly)
+        // First protect र् followed by a consonant cluster
+        text = text.replace(/\u0930\u094D((?:[\u0915-\u0939\u0958-\u095F]\u094D)*[\u0915-\u0939\u0958-\u095F]\u093C?[\u093E-\u094C\u0902\u0901]*)/g, '$1Z');
+
+        // Also handle Reph when Chhoti-I was moved before the consonant: र् + f + consonant -> f + consonant + Z
+        text = text.replace(/\u0930\u094D(f(?:[\u0915-\u0939\u0958-\u095F]\u094D)*[\u0915-\u0939\u0958-\u095F]\u093C?[\u0902\u0901]*)/g, '$1Z');
+
+        // 3. Apply mapping table in priority order
+        for (let i = 0; i < U2K_ARRAY.length; i++) {
+          const src = U2K_ARRAY[i][0];
+          const dst = U2K_ARRAY[i][1];
+          if (text.indexOf(src) !== -1) {
+            text = text.split(src).join(dst);
+          }
+        }
+
+        // 4. Clean up any remaining stray halant-Z sequences
+        text = text.replace(/fZ/g, 'fZ');
+        return text;
+      }
+
+      const K2U_ARRAY = [
+        ['vkS', 'औ'], ['vks', 'ओ'], ['vkW', 'ऑ'], ['vk', 'आ'], ['bZ', 'ई'],
+        [',s', 'ऐ'], ['kS', 'ौ'], ['ks', 'ो'], ['kW', 'ॉ'],
+        ['{k', 'क्ष'], ['{', 'क्ष्'], ['=', 'त्र'], ['K', 'ज्ञ'], ['J', 'श्र'],
+        ['Ùk', 'त्त'], ['Dr', 'क्त'], ['Ø', 'क्र'], ['iz', 'प्र'], ['Vª', 'ट्र'],
+        ['Mª', 'ड्र'], ['æ', 'द्र'], ['xz', 'ग्र'], ['Hkª', 'भ्र'], ['oz', 'व्र'],
+        ['lz', 'स्र'], ['"V', 'ष्ट'], ['"B', 'ष्ठ'], ["'o", 'श्व'], ["'p", 'श्च'],
+        ['[k', 'ख'], ['?k', 'घ'], ['.k', 'ण'], ['Fk', 'थ'], ['/k', 'ध'],
+        ['Hk', 'भ'], ["'k", 'श'], ['"k', 'ष'],
+        ['d+', 'क़'], ['x+', 'ग़'], ['t+', 'ज़'], ['M+', 'ड़'], ['<+', 'ढ़'], ['Q+', 'फ़'],
+        ['#', 'रु'], ['$', 'रू'], ['|', 'द्य'], ['}', 'द्व'], [')', 'द्ध'],
+        ['D', 'क्'], ['[', 'ख्'], ['X', 'ग्'], ['?', 'घ्'], ['P', 'च्'],
+        ['T', 'ज्'], ['.', 'ण्'], ['R', 'त्'], ['F', 'थ्'], ['/', 'ध्'],
+        ['U', 'न्'], ['I', 'प्'], ['¶', 'फ्'], ['C', 'ब्'], ['H', 'भ्'],
+        ['E', 'म्'], ['Y', 'ल्'], ['O', 'व्'], ["'", 'श्'], ['"', 'ष्'], ['L', 'स्'],
+        ['d', 'क'], ['x', 'ग'], ['³', 'ङ'], ['p', 'च'], ['N', 'छ'],
+        ['t', 'ज'], ['>', 'झ'], ['¥', 'ञ'], ['V', 'ट'], ['B', 'ठ'],
+        ['M', 'ड'], ['<', 'ढ'], ['r', 'त'], ['n', 'द'], ['u', 'न'],
+        ['i', 'प'], ['Q', 'फ'], ['c', 'ब'], ['e', 'म'], [';', 'य'],
+        ['j', 'र'], ['y', 'ल'], ['o', 'व'], ['g', 'ह'], ['G', 'ळ'],
+        ['v', 'अ'], ['b', 'इ'], ['Å', 'ऊ'], ['m', 'उ'], ['_', 'ऋ'], [',', 'ए'],
+        ['k', 'ा'], ['h', 'ी'], ['q', 'ु'], ['w', 'ू'], ['`', 'ृ'],
+        ['s', 'े'], ['S', 'ै'], ['W', 'ॅ'], ['a', 'ं'], ['¡', 'ँ'], ['~', '्'],
+        ['¼', '('], ['½', ')'], ['A', '।'], ['&', '-'], ['@', '/'], [']', ','],
+        ['-', '.'], ['%', 'ः'], ['\\', '?']
+      ];
+
+      function krutiDevToUnicode(input) {
+        if (!input) return '';
+        let text = input;
+
+        for (let i = 0; i < K2U_ARRAY.length; i++) {
+          const src = K2U_ARRAY[i][0];
+          const dst = K2U_ARRAY[i][1];
+          if (text.indexOf(src) !== -1) {
+            text = text.split(src).join(dst);
+          }
+        }
+
+        // Move 'f' (Chhoti I) after the following consonant cluster
+        text = text.replace(/f((?:[\u0915-\u0939\u0958-\u095F]\u094D)*[\u0915-\u0939\u0958-\u095F]\u093C?)/g, '$1\u093F');
+
+        // Move 'Z' (Reph) before the preceding consonant cluster + matras
+        text = text.replace(/((?:[\u0915-\u0939\u0958-\u095F]\u094D)*[\u0915-\u0939\u0958-\u095F]\u093C?[\u093E-\u094C\u0902\u0901]*)Z/g, '\u0930\u094D$1');
+
+        return text;
+      }
+
+      /* =======================================================================
+         4. LEGAL DRAFT PARSER & AUTO-FORMATTER
+         ======================================================================= */
+      function getFormattingOptions() {
+        const pageKey = document.getElementById('opt-pagesize').value || 'legal';
+        const dims = PAGE_DIMS[pageKey] || PAGE_DIMS.legal;
+        const fontFamily = document.getElementById('opt-font').value || 'Kruti Dev 010';
+        const fontSize = Math.max(8, Math.min(36, parseFloat(document.getElementById('opt-fontsize').value) || 16));
+        const align = document.getElementById('opt-align').value || 'justify';
+        const lineSpacing = Math.max(1.0, Math.min(3.0, parseFloat(document.getElementById('opt-spacing').value) || 1.35));
+        const mLeft = Math.max(0.25, Math.min(3.0, parseFloat(document.getElementById('opt-m-left').value) || 1.5));
+        const mTop = Math.max(0.25, Math.min(3.0, parseFloat(document.getElementById('opt-m-top').value) || 1.0));
+        const mRight = Math.max(0.25, Math.min(3.0, parseFloat(document.getElementById('opt-m-right').value) || 1.0));
+        const mBottom = Math.max(0.25, Math.min(3.0, parseFloat(document.getElementById('opt-m-bottom').value) || 1.0));
+        const transliterate = document.getElementById('opt-transliterate').checked;
+        const legalFormat = document.getElementById('opt-legalformat').checked;
+
+        return {
+          pageKey, dims, fontFamily, fontSize, align, lineSpacing,
+          mLeft, mTop, mRight, mBottom, transliterate, legalFormat
+        };
+      }
+
+      function processRawToUnicode(rawText, opts) {
+        if (!rawText) return '';
+        let uni = state.direction === 'k2u' ? krutiDevToUnicode(rawText) : rawText;
+        if (opts.transliterate && state.direction === 'u2k') {
+          uni = transliterateEnglishInText(uni);
+        }
+        return uni;
+      }
+
+      /**
+       * Parses Unicode legal text into structured pages/blocks so both
+       * Live Print Preview and the .docx generator share identical formatting.
+       */
+      function parseLegalDocument(unicodeText, opts) {
+        const rawLines = unicodeText.replace(/\r\n/g, '\n').split('\n');
+        const pages = [[]];
+        let currentPage = pages[0];
+        let paraCounter = 0;
+
+        if (!opts.legalFormat) {
+          for (let i = 0; i < rawLines.length; i++) {
+            const line = rawLines[i].trim();
+            if (line) {
+              currentPage.push({ type: 'body', text: line });
+            }
+          }
+          return pages;
+        }
+
+        let i = 0;
+        while (i < rawLines.length) {
+          const line = rawLines[i].trim();
+          if (!line) {
+            i++;
+            continue;
+          }
+
+          // Start a new page if a second "सेवा में" / "सेवामें" pleading begins
+          if (/^सेवा\s*में/.test(line) && currentPage.length > 0) {
+            currentPage = [];
+            pages.push(currentPage);
+            paraCounter = 0;
+          }
+
+          // Detect signature block: स्थानः / दिनांकः / हस्ताक्षर...
+          if (/^(स्थान|दिनांक)\s*[:ः]?/.test(line)) {
+            let placeLine = '';
+            let dateLine = '';
+            let sigLine = '';
+
+            while (i < rawLines.length) {
+              const s = rawLines[i].trim();
+              if (!s) { i++; continue; }
+              if (/^स्थान\s*[:ः]?/.test(s) && !placeLine) {
+                placeLine = s;
+                i++;
+              } else if (/^दिनांक\s*[:ः]?/.test(s) && !dateLine) {
+                dateLine = s;
+                i++;
+              } else if (/^हस्ताक्षर/.test(s) && !sigLine) {
+                sigLine = s;
+                i++;
+              } else {
+                break;
+              }
+            }
+
+            currentPage.push({
+              type: 'signature',
+              place: placeLine || 'स्थानः',
+              date: dateLine || 'दिनांकः ..........',
+              sig: sigLine || 'हस्ताक्षर शपथग्रहीता'
+            });
+            continue;
+          }
+
+          // Detect numbered / bulleted paragraphs (*, •, -, or 1. / 1-)
+          const bulletMatch = line.match(/^(?:[\*•▪◦\-–—]+|\d+[\.\-\)])\s+(.*)$/);
+          if (bulletMatch) {
+            paraCounter++;
+            currentPage.push({
+              type: 'numbered',
+              num: paraCounter,
+              text: paraCounter + '. ' + bulletMatch[1].trim()
+            });
+            i++;
+            continue;
+          }
+
+          // Detect centered court headings
+          if (/^(न्यायालय|माननीय|उदयपुर|नाथद्वारा|राजसमन्द|राजसमंद)/.test(line) && line.length < 90) {
+            currentPage.push({ type: 'court', text: line });
+            i++;
+            continue;
+          }
+
+          // Detect case number header
+          if (/^प्रकरण\s*संख्या/.test(line)) {
+            currentPage.push({ type: 'case', text: line });
+            i++;
+            continue;
+          }
+
+          // Detect "बनाम"
+          if (/^बनाम$/.test(line)) {
+            currentPage.push({ type: 'vs', text: line });
+            i++;
+            continue;
+          }
+
+          // Detect right-aligned party labels
+          if (/^(प्रार्थी|अप्रार्थी|विपक्षी|विपक्षीया|विपक्षिया|वादी|प्रतिवादी|अपीलार्थी|प्रत्यर्थी)$/.test(line)) {
+            currentPage.push({ type: 'party', text: line });
+            i++;
+            continue;
+          }
+
+          // Detect centered bold underlined document titles
+          if (/^(शपथ\s*पत्र|सत्यापन|प्रार्थना\s*पत्र|वाद\s*पत्र|जवाब\s*दावा|इस्तगासा|अपील|नोटिस)$/.test(line)) {
+            currentPage.push({ type: 'title', text: line });
+            i++;
+            continue;
+          }
+
+          // Regular body paragraph
+          currentPage.push({ type: 'body', text: line });
+          i++;
+        }
+
+        return pages;
+      }
+
+      /* =======================================================================
+         5. LIVE PRINT PREVIEW RENDERER
+         ======================================================================= */
+      function escapeHtml(str) {
+        return str
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function formatDisplayText(unicodeStr, isKrutiMode) {
+        if (!isKrutiMode) return unicodeStr;
+        return unicodeToKrutiDev(unicodeStr);
+      }
+
+      function updatePrintPageStyle(opts) {
+        const styleEl = document.getElementById('dynamic-print-page');
+        styleEl.textContent =
+          '@page { size: ' + opts.dims.cssSize + '; ' +
+          'margin: ' + opts.mTop + 'in ' + opts.mRight + 'in ' + opts.mBottom + 'in ' + opts.mLeft + 'in; }';
+      }
+
+      function renderPreview() {
+        const rawText = document.getElementById('draft-input').value;
+        const opts = getFormattingOptions();
+        updatePrintPageStyle(opts);
+
+        // Update word & line stats
+        const trimmed = rawText.trim();
+        const words = trimmed ? trimmed.split(/\s+/).length : 0;
+        const lines = trimmed ? rawText.split(/\r?\n/).length : 0;
+        document.getElementById('text-stats').textContent = words + ' words • ' + lines + ' lines';
+
+        const stage = document.getElementById('preview-stage');
+        const badge = document.getElementById('page-count-badge');
+
+        if (!trimmed) {
+          stage.innerHTML = '<div class="empty-preview">Paste your legal draft above to see the live formatted print preview.</div>';
+          badge.textContent = '1 Page';
+          return;
+        }
+
+        const unicodeText = processRawToUnicode(rawText, opts);
+        const pages = parseLegalDocument(unicodeText, opts);
+        const isKruti = state.previewMode === 'krutidev';
+
+        badge.textContent = pages.length + (pages.length === 1 ? ' Page' : ' Pages');
+
+        // 96px per inch for accurate scaled paper preview
+        const pxPerIn = 96;
+        const sheetW = opts.dims.wIn * pxPerIn;
+        const sheetH = opts.dims.hIn * pxPerIn;
+
+        const availW = Math.max(240, stage.clientWidth - 24);
+        let scale = 1;
+        if (state.zoom === 'fit') {
+          scale = Math.min(1, availW / sheetW);
+        } else {
+          scale = parseFloat(state.zoom) || 0.75;
+        }
+
+        const previewFont = isKruti
+          ? '"Kruti Dev 010", "Courier New", monospace'
+          : (opts.fontFamily === 'Kruti Dev 010' ? '"Mangal", "Noto Sans Devanagari", sans-serif' : '"' + opts.fontFamily + '", serif');
+
+        let html = '';
+
+        for (let p = 0; p < pages.length; p++) {
+          const blocks = pages[p];
+          let innerHtml = '';
+
+          for (let b = 0; b < blocks.length; b++) {
+            const blk = blocks[b];
+            if (blk.type === 'signature') {
+              const placeTxt = escapeHtml(formatDisplayText(blk.place, isKruti));
+              const dateTxt = escapeHtml(formatDisplayText(blk.date, isKruti));
+              const sigTxt = escapeHtml(formatDisplayText(blk.sig, isKruti));
+              innerHtml +=
+                '<table class="sig-table">' +
+                '<tr><td>' + placeTxt + '</td><td class="sig-right"></td></tr>' +
+                '<tr><td>' + dateTxt + '</td><td class="sig-right">' + sigTxt + '</td></tr>' +
+                '</table>';
+            } else {
+              const clsMap = {
+                court: 'p-court',
+                case: 'p-case',
+                vs: 'p-vs',
+                party: 'p-party',
+                title: 'p-title',
+                numbered: 'p-numbered',
+                body: ''
+              };
+              const cls = clsMap[blk.type] || '';
+              const txt = escapeHtml(formatDisplayText(blk.text, isKruti));
+              innerHtml += '<p class="' + cls + '">' + txt + '</p>';
+            }
+          }
+
+          const guideStyle =
+            'top:' + (opts.mTop * pxPerIn) + 'px;' +
+            'right:' + (opts.mRight * pxPerIn) + 'px;' +
+            'bottom:' + (opts.mBottom * pxPerIn) + 'px;' +
+            'left:' + (opts.mLeft * pxPerIn) + 'px;';
+
+          const sheetStyle =
+            'width:' + sheetW + 'px;' +
+            'min-height:' + sheetH + 'px;' +
+            'padding:' + (opts.mTop * pxPerIn) + 'px ' + (opts.mRight * pxPerIn) + 'px ' + (opts.mBottom * pxPerIn) + 'px ' + (opts.mLeft * pxPerIn) + 'px;' +
+            'font-family:' + previewFont + ';' +
+            'font-size:' + opts.fontSize + 'pt;' +
+            'line-height:' + opts.lineSpacing + ';' +
+            'text-align:' + opts.align + ';';
+
+          const scaledW = Math.round(sheetW * scale);
+          const scaledH = Math.round(sheetH * scale);
+
+          html +=
+            '<div style="width:' + scaledW + 'px; min-height:' + scaledH + 'px; position:relative;">' +
+              '<div class="sheet-wrapper" style="width:' + sheetW + 'px; transform:scale(' + scale.toFixed(4) + '); transform-origin:top left;">' +
+                '<div class="paper-sheet" style="' + sheetStyle + '">' +
+                  '<div class="margin-guide" style="' + guideStyle + '"></div>' +
+                  '<div class="paper-content">' + innerHtml + '</div>' +
+                '</div>' +
+              '</div>' +
+            '</div>';
+        }
+
+        stage.innerHTML = html;
+      }
+
+      /* =======================================================================
+         6. PURE JAVASCRIPT .DOCX GENERATOR (ZERO DEPENDENCIES, STORE ZIP + CRC32)
+         ======================================================================= */
+      function escapeXml(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&apos;');
+      }
+
+      // Precomputed CRC32 table
+      const CRC_TABLE = (function () {
+        const tbl = new Uint32Array(256);
+        for (let n = 0; n < 256; n++) {
+          let c = n;
+          for (let k = 0; k < 8; k++) {
+            c = (c & 1) ? (0xEDB88320 ^ (c >>> 1)) : (c >>> 1);
+          }
+          tbl[n] = c >>> 0;
+        }
+        return tbl;
+      })();
+
+      function crc32(bytes) {
+        let c = 0xFFFFFFFF;
+        for (let i = 0; i < bytes.length; i++) {
+          c = CRC_TABLE[(c ^ bytes[i]) & 0xFF] ^ (c >>> 8);
+        }
+        return (c ^ 0xFFFFFFFF) >>> 0;
+      }
+
+      function strToUtf8(str) {
+        return new TextEncoder().encode(str);
+      }
+
+      function buildZipStore(files) {
+        const localParts = [];
+        const centralParts = [];
+        let offset = 0;
+
+        for (let i = 0; i < files.length; i++) {
+          const nameBytes = strToUtf8(files[i].name);
+          const dataBytes = strToUtf8(files[i].content);
+          const crc = crc32(dataBytes);
+          const size = dataBytes.length;
+
+          // Local file header (30 bytes + name)
+          const lh = new Uint8Array(30 + nameBytes.length);
+          const lv = new DataView(lh.buffer);
+          lv.setUint32(0, 0x04034b50, true);
+          lv.setUint16(4, 20, true);
+          lv.setUint16(6, 0, true);
+          lv.setUint16(8, 0, true); // Store (no compression)
+          lv.setUint16(10, 0, true);
+          lv.setUint16(12, 0, true);
+          lv.setUint32(14, crc, true);
+          lv.setUint32(18, size, true);
+          lv.setUint32(22, size, true);
+          lv.setUint16(26, nameBytes.length, true);
+          lv.setUint16(28, 0, true);
+          lh.set(nameBytes, 30);
+
+          localParts.push(lh, dataBytes);
+
+          // Central directory header (46 bytes + name)
+          const ch = new Uint8Array(46 + nameBytes.length);
+          const cv = new DataView(ch.buffer);
+          cv.setUint32(0, 0x02014b50, true);
+          cv.setUint16(4, 20, true);
+          cv.setUint16(6, 20, true);
+          cv.setUint16(8, 0, true);
+          cv.setUint16(10, 0, true);
+          cv.setUint16(12, 0, true);
+          cv.setUint16(14, 0, true);
+          cv.setUint32(16, crc, true);
+          cv.setUint32(20, size, true);
+          cv.setUint32(24, size, true);
+          cv.setUint16(28, nameBytes.length, true);
+          cv.setUint16(30, 0, true);
+          cv.setUint16(32, 0, true);
+          cv.setUint16(34, 0, true);
+          cv.setUint16(36, 0, true);
+          cv.setUint32(38, 0, true);
+          cv.setUint32(42, offset, true);
+          ch.set(nameBytes, 46);
+
+          centralParts.push(ch);
+          offset += lh.length + dataBytes.length;
+        }
+
+        let centralSize = 0;
+        for (let i = 0; i < centralParts.length; i++) centralSize += centralParts[i].length;
+
+        // End of central directory record (22 bytes)
+        const eocd = new Uint8Array(22);
+        const ev = new DataView(eocd.buffer);
+        ev.setUint32(0, 0x06054b50, true);
+        ev.setUint16(4, 0, true);
+        ev.setUint16(6, 0, true);
+        ev.setUint16(8, files.length, true);
+        ev.setUint16(10, files.length, true);
+        ev.setUint32(12, centralSize, true);
+        ev.setUint32(16, offset, true);
+        ev.setUint16(20, 0, true);
+
+        return new Blob([...localParts, ...centralParts, eocd], {
+          type: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document'
+        });
+      }
+
+      function generateDocxBlob() {
+        const rawText = document.getElementById('draft-input').value;
+        const opts = getFormattingOptions();
+        const unicodeText = processRawToUnicode(rawText, opts);
+        const pages = parseLegalDocument(unicodeText, opts);
+
+        const useKruti = opts.fontFamily === 'Kruti Dev 010';
+        const fontName = escapeXml(opts.fontFamily);
+        const halfPts = Math.round(opts.fontSize * 2);
+        const lineTwip = Math.round(opts.lineSpacing * 240);
+        const jcMap = { justify: 'both', left: 'left', center: 'center', right: 'right' };
+        const defaultJc = jcMap[opts.align] || 'both';
+
+        const rFontsXml =
+          '<w:rFonts w:ascii="' + fontName + '" w:hAnsi="' + fontName + '" w:cs="' + fontName + '" w:eastAsia="' + fontName + '"/>';
+
+        function makeRun(text, bold, underline) {
+          const outText = useKruti ? unicodeToKrutiDev(text) : text;
+          return (
+            '<w:r><w:rPr>' +
+            rFontsXml +
+            (bold ? '<w:b/><w:bCs/>' : '') +
+            (underline ? '<w:u w:val="single"/>' : '') +
+            '<w:sz w:val="' + halfPts + '"/><w:szCs w:val="' + halfPts + '"/>' +
+            '</w:rPr><w:t xml:space="preserve">' + escapeXml(outText) + '</w:t></w:r>'
+          );
+        }
+
+        function makePara(text, config) {
+          const jc = config.jc || defaultJc;
+          const spaceBefore = config.before || 0;
+          const spaceAfter = config.after !== undefined ? config.after : 120;
+          const indentXml = config.hanging
+            ? '<w:ind w:left="504" w:hanging="504"/>' // 0.35 in
+            : '';
+
+          return (
+            '<w:p><w:pPr>' +
+            '<w:jc w:val="' + jc + '"/>' +
+            '<w:spacing w:before="' + spaceBefore + '" w:after="' + spaceAfter + '" w:line="' + lineTwip + '" w:lineRule="auto"/>' +
+            indentXml +
+            '</w:pPr>' +
+            makeRun(text, !!config.bold, !!config.underline) +
+            '</w:p>'
+          );
+        }
+
+        function makeSigTable(blk) {
+          const noBorders =
+            '<w:tblBorders>' +
+            '<w:top w:val="none" w:sz="0" w:space="0" w:color="auto"/>' +
+            '<w:left w:val="none" w:sz="0" w:space="0" w:color="auto"/>' +
+            '<w:bottom w:val="none" w:sz="0" w:space="0" w:color="auto"/>' +
+            '<w:right w:val="none" w:sz="0" w:space="0" w:color="auto"/>' +
+            '<w:insideH w:val="none" w:sz="0" w:space="0" w:color="auto"/>' +
+            '<w:insideV w:val="none" w:sz="0" w:space="0" w:color="auto"/>' +
+            '</w:tblBorders>';
+
+          return (
+            '<w:tbl>' +
+            '<w:tblPr><w:tblW w:w="5000" w:type="pct"/>' + noBorders + '</w:tblPr>' +
+            '<w:tr>' +
+              '<w:tc><w:tcPr><w:tcW w:w="2500" w:type="pct"/></w:tcPr>' + makePara(blk.place, { jc: 'left', before: 240, after: 60 }) + '</w:tc>' +
+              '<w:tc><w:tcPr><w:tcW w:w="2500" w:type="pct"/></w:tcPr>' + makePara('', { jc: 'right', before: 240, after: 60 }) + '</w:tc>' +
+            '</w:tr>' +
+            '<w:tr>' +
+              '<w:tc><w:tcPr><w:tcW w:w="2500" w:type="pct"/></w:tcPr>' + makePara(blk.date, { jc: 'left', before: 40, after: 60 }) + '</w:tc>' +
+              '<w:tc><w:tcPr><w:tcW w:w="2500" w:type="pct"/></w:tcPr>' + makePara(blk.sig, { jc: 'right', bold: true, before: 40, after: 60 }) + '</w:tc>' +
+            '</w:tr>' +
+            '</w:tbl>'
+          );
+        }
+
+        let bodyXml = '';
+        for (let p = 0; p < pages.length; p++) {
+          if (p > 0) {
+            bodyXml += '<w:p><w:r><w:br w:type="page"/></w:r></w:p>';
+          }
+          const blocks = pages[p];
+          for (let b = 0; b < blocks.length; b++) {
+            const blk = blocks[b];
+            if (blk.type === 'court') {
+              bodyXml += makePara(blk.text, { jc: 'center', bold: true, after: 60 });
+            } else if (blk.type === 'case') {
+              bodyXml += makePara(blk.text, { jc: 'center', bold: true, before: 80, after: 140 });
+            } else if (blk.type === 'vs') {
+              bodyXml += makePara(blk.text, { jc: 'center', bold: true, before: 60, after: 80 });
+            } else if (blk.type === 'party') {
+              bodyXml += makePara(blk.text, { jc: 'right', bold: true, before: 60, after: 100 });
+            } else if (blk.type === 'title') {
+              bodyXml += makePara(blk.text, { jc: 'center', bold: true, underline: true, before: 160, after: 160 });
+            } else if (blk.type === 'numbered') {
+              bodyXml += makePara(blk.text, { jc: defaultJc, hanging: true, after: 120 });
+            } else if (blk.type === 'signature') {
+              bodyXml += makeSigTable(blk);
+            } else {
+              bodyXml += makePara(blk.text, { jc: defaultJc, after: 120 });
+            }
+          }
+        }
+
+        const mLeftTwip = Math.round(opts.mLeft * 1440);
+        const mTopTwip = Math.round(opts.mTop * 1440);
+        const mRightTwip = Math.round(opts.mRight * 1440);
+        const mBottomTwip = Math.round(opts.mBottom * 1440);
+
+        const sectPr =
+          '<w:sectPr>' +
+          '<w:pgSz w:w="' + opts.dims.wTwip + '" w:h="' + opts.dims.hTwip + '"/>' +
+          '<w:pgMar w:top="' + mTopTwip + '" w:right="' + mRightTwip + '" w:bottom="' + mBottomTwip + '" w:left="' + mLeftTwip + '" w:header="720" w:footer="720" w:gutter="0"/>' +
+          '</w:sectPr>';
+
+        const documentXml =
+          '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+          '<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">' +
+          '<w:body>' + bodyXml + sectPr + '</w:body></w:document>';
+
+        const stylesXml =
+          '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+          '<w:styles xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">' +
+          '<w:docDefaults><w:rPrDefault><w:rPr>' +
+          rFontsXml +
+          '<w:sz w:val="' + halfPts + '"/><w:szCs w:val="' + halfPts + '"/>' +
+          '</w:rPr></w:rPrDefault></w:docDefaults>' +
+          '<w:style w:type="paragraph" w:default="1" w:styleId="Normal">' +
+          '<w:name w:val="Normal"/>' +
+          '<w:pPr><w:jc w:val="' + defaultJc + '"/><w:spacing w:line="' + lineTwip + '" w:lineRule="auto"/></w:pPr>' +
+          '<w:rPr>' + rFontsXml + '<w:sz w:val="' + halfPts + '"/><w:szCs w:val="' + halfPts + '"/></w:rPr>' +
+          '</w:style></w:styles>';
+
+        const contentTypesXml =
+          '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+          '<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">' +
+          '<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>' +
+          '<Default Extension="xml" ContentType="application/xml"/>' +
+          '<Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/>' +
+          '<Override PartName="/word/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml"/>' +
+          '</Types>';
+
+        const relsXml =
+          '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+          '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">' +
+          '<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/>' +
+          '</Relationships>';
+
+        const docRelsXml =
+          '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+          '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">' +
+          '<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/>' +
+          '</Relationships>';
+
+        return buildZipStore([
+          { name: '[Content_Types].xml', content: contentTypesXml },
+          { name: '_rels/.rels', content: relsXml },
+          { name: 'word/document.xml', content: documentXml },
+          { name: 'word/styles.xml', content: stylesXml },
+          { name: 'word/_rels/document.xml.rels', content: docRelsXml }
+        ]);
+      }
+
+      /* =======================================================================
+         7. UI HELPERS (TOAST & CLIPBOARD)
+         ======================================================================= */
+      let toastTimer = null;
+      function showToast(msg) {
+        const el = document.getElementById('toast');
+        el.textContent = msg;
+        el.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          el.classList.remove('show');
+        }, 2400);
+      }
+
+      function copyToClipboard(text, successMsg) {
+        if (!text.trim()) {
+          showToast('Nothing to copy. Paste a draft first.');
+          return;
+        }
+        const helper = document.createElement('textarea');
+        helper.value = text;
+        helper.setAttribute('readonly', '');
+        helper.style.position = 'fixed';
+        helper.style.left = '-9999px';
+        document.body.appendChild(helper);
+        helper.select();
+        try {
+          document.execCommand('copy');
+          showToast(successMsg);
+        } catch (err) {
+          showToast('Copy failed. Please select and copy manually.');
+        }
+        document.body.removeChild(helper);
+      }
+
+      /* =======================================================================
+         8. EVENT LISTENERS (STRICT KEYBOARD-SAFE DEBOUNCED UPDATES)
+         ======================================================================= */
+      let debounceTimer = null;
+      function schedulePreviewUpdate() {
+        clearTimeout(debounceTimer);
+        debounceTimer = setTimeout(renderPreview, 250);
+      }
+
+      const textarea = document.getElementById('draft-input');
+
+      // Never blur on input/keyup; only debounce preview update
+      textarea.addEventListener('input', schedulePreviewUpdate);
+
+      // Inside textarea: normal Enter = newline; Ctrl+Enter = close keyboard
+      textarea.addEventListener('keydown', function (e) {
+        if ((e.ctrlKey || e.metaKey) && (e.key === 'Enter' || e.keyCode === 13)) {
+          e.preventDefault();
+          textarea.blur();
+          renderPreview();
+        }
+      });
+
+      // Done button to dismiss mobile keyboard from textarea
+      document.getElementById('btn-done-text').addEventListener('click', function () {
+        textarea.blur();
+        renderPreview();
+        showToast('Draft updated');
+      });
+
+      document.getElementById('btn-clear').addEventListener('click', function () {
+        textarea.value = '';
+        renderPreview();
+        showToast('Cleared');
+      });
+
+      // Direction toggles
+      document.getElementById('dir-u2k').addEventListener('click', function () {
+        state.direction = 'u2k';
+        this.classList.add('active');
+        this.setAttribute('aria-selected', 'true');
+        const other = document.getElementById('dir-k2u');
+        other.classList.remove('active');
+        other.setAttribute('aria-selected', 'false');
+        document.getElementById('active-mode-label').textContent = 'Unicode → Kruti Dev 010';
+        renderPreview();
+      });
+
+      document.getElementById('dir-k2u').addEventListener('click', function () {
+        state.direction = 'k2u';
+        this.classList.add('active');
+        this.setAttribute('aria-selected', 'true');
+        const other = document.getElementById('dir-u2k');
+        other.classList.remove('active');
+        other.setAttribute('aria-selected', 'false');
+        document.getElementById('active-mode-label').textContent = 'Kruti Dev 010 → Unicode';
+        renderPreview();
+      });
+
+      // Single-line numeric inputs: NEVER blur on input; ONLY blur on Enter/Done
+      const singleLineInputs = [
+        'opt-fontsize', 'opt-m-left', 'opt-m-top', 'opt-m-right', 'opt-m-bottom'
+      ];
+      singleLineInputs.forEach(function (id) {
+        const el = document.getElementById(id);
+        el.addEventListener('input', schedulePreviewUpdate);
+        el.addEventListener('keydown', function (e) {
+          if (e.key === 'Enter' || e.keyCode === 13) {
+            e.preventDefault();
+            el.blur();
+            renderPreview();
+          }
+        });
+      });
+
+      // Select & checkbox listeners
+      ['opt-pagesize', 'opt-font', 'opt-align', 'opt-spacing', 'opt-transliterate', 'opt-legalformat'].forEach(function (id) {
+        document.getElementById(id).addEventListener('change', renderPreview);
+      });
+
+      // Preview mode toggle (Readable Hindi vs Raw Kruti Dev 010)
+      document.getElementById('prev-readable').addEventListener('click', function () {
+        state.previewMode = 'readable';
+        this.classList.add('active');
+        document.getElementById('prev-krutidev').classList.remove('active');
+        renderPreview();
+      });
+
+      document.getElementById('prev-krutidev').addEventListener('click', function () {
+        state.previewMode = 'krutidev';
+        this.classList.add('active');
+        document.getElementById('prev-readable').classList.remove('active');
+        renderPreview();
+      });
+
+      // Zoom buttons
+      document.querySelectorAll('.zoom-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          document.querySelectorAll('.zoom-btn').forEach(function (b) { b.classList.remove('active'); });
+          btn.classList.add('active');
+          state.zoom = btn.getAttribute('data-zoom');
+          renderPreview();
+        });
+      });
+
+      // Export actions
+      document.getElementById('btn-download-docx').addEventListener('click', function () {
+        if (!textarea.value.trim()) {
+          showToast('Please paste a draft first.');
+          return;
+        }
+        try {
+          const blob = generateDocxBlob();
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = 'Legal_Draft_Advocate_Manish_Shakdvipi.docx';
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          setTimeout(function () { URL.revokeObjectURL(url); }, 2000);
+          showToast('Word file (.docx) downloaded!');
+        } catch (err) {
+          showToast('Could not generate Word file.');
+        }
+      });
+
+      document.getElementById('btn-copy-kruti').addEventListener('click', function () {
+        const opts = getFormattingOptions();
+        const uni = processRawToUnicode(textarea.value, opts);
+        const kruti = unicodeToKrutiDev(uni);
+        copyToClipboard(kruti, 'Kruti Dev 010 text copied!');
+      });
+
+      document.getElementById('btn-copy-hindi').addEventListener('click', function () {
+        const opts = getFormattingOptions();
+        const uni = processRawToUnicode(textarea.value, opts);
+        copyToClipboard(uni, 'Readable Hindi text copied!');
+      });
+
+      document.getElementById('btn-print').addEventListener('click', function () {
+        if (!textarea.value.trim()) {
+          showToast('Please paste a draft first.');
+          return;
+        }
+        window.print();
+      });
+
+      // Recalculate Fit zoom on window resize
+      window.addEventListener('resize', function () {
+        if (state.zoom === 'fit') {
+          schedulePreviewUpdate();
+        }
+      });
+
+      // Initial render
+      renderPreview();
+    })();
+  </script>
+</body>
+</html>
+```
